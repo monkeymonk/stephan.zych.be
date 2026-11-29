@@ -858,7 +858,11 @@ html[data-view="reading"] .code-gutter span { display: block; }
 .sz-article__read { color: var(--sz-subtext0, #a6adc8); }
 .sz-article__tags {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
+  max-width: 100%;
+  min-width: 0;
 }
 .sz-article__tag {
   background: var(--sz-surface0, #313244);
@@ -871,6 +875,10 @@ html[data-view="reading"] .code-gutter span { display: block; }
   padding: 1px 8px;
   border-radius: 2px;
   font-size: calc(var(--sz-font-size) * 0.85);
+  /* A single tag can be longer than the header is wide (no spaces to break
+     on); let it wrap mid-word rather than overflow the document. */
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .sz-article__description {
   color: var(--sz-subtext0, #a6adc8);
@@ -970,7 +978,13 @@ html[data-view="reading"] .sz-md-updates { display: none; }
   color: var(--sz-muted, #989caf);
   font-size: calc(var(--sz-font-size) * 0.9);
 }
-.sz-md-header .md-tag { color: var(--sz-lavender, #b4befe); }
+.sz-md-header .md-tag {
+  color: var(--sz-lavender, #b4befe);
+  /* Same long-tag overflow risk as .sz-article__tag above; .md-meta already
+     wraps the row, this lets one long tag wrap mid-word. */
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
 .sz-md-header .md-read { color: var(--sz-subtext0, #a6adc8); }
 .sz-md-header .md-desc {
   margin: 12px 0 0;

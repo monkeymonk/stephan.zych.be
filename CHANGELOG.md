@@ -9,6 +9,9 @@ The version of record is the latest `vX.Y.Z` git tag, kept in sync with
 
 ## [Unreleased]
 
+### Fixed
+- Article tags wrap onto a second line instead of overflowing the page on narrow screens.
+
 ## [1.17.0] - 2026-11-28
 
 ### Added
