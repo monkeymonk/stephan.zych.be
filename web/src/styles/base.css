@@ -1810,8 +1810,10 @@ a.sz-series__row:focus-visible .sz-series__arrow {
   font-size: calc(var(--sz-font-size) * 0.72);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  /* Full accent, no opacity: at 0.75 the 9px label fell under 4.5:1 on the
+     current-row tint in every theme (gruvbox 3.51). Size, caps and tracking
+     already set it apart from the title. */
   color: var(--sz-accent, #89b4fa);
-  opacity: 0.75;
 }
 
 /* Superscript revision marker — injected at build time by the web build's
