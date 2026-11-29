@@ -574,6 +574,20 @@ html[data-view="reading"] .code-gutter span { display: block; }
   );
 }
 
+/* Wraps every markdown table (see .eleventy.js's table_open/table_close
+   renderer rules) so a wide table scrolls horizontally without turning the
+   table itself into the scroller: that would lose table display semantics
+   and, at mobile width, hide a horizontal scrollbar outside this wrapper's
+   focus ring. */
+.sz-table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.sz-table-scroll:focus-visible,
+.sz-prose pre[tabindex]:focus-visible {
+  outline: 2px solid var(--sz-accent, #89b4fa);
+  outline-offset: 2px;
+}
 /* ── Tables ──
    Vertical borders via border-left/right on cells.
    Horizontal lines via border-top/bottom so verticals connect cleanly.
@@ -1119,16 +1133,14 @@ html[data-view="reading"] .sz-md-updates { display: none; }
      phone width it used to scroll with no cue and simply hid its last column.
      One step down in size and tighter cell padding put both tables in the
      corpus at exactly the 330px column width, with every column on screen;
-     overflow-x stays as the safety net for anything wider still.
+     .sz-table-scroll (its wrapper, see above) stays the safety net for
+     anything wider still.
      Only inline code may break mid-token: `anywhere` is the value that lowers
      a cell's min-content width, and granting it to whole cells makes the auto
      layout shrink prose columns far past what it needs (`secretfiles` came out
      as "secret files"). Long identifiers like `credential_process` are the
      cells that genuinely cannot wrap any other way. */
   .sz-prose table {
-    display: block;
-    overflow-x: auto;
-    max-width: 100%;
     font-size: 0.85em;
   }
   .sz-prose th, .sz-prose td { padding: 0 6px; }
@@ -1668,7 +1680,7 @@ button:focus-visible {
 .sz-prose > h4, .sz-prose > h5, .sz-prose > h6,
 .sz-prose > p, .sz-prose > ul, .sz-prose > ol,
 .sz-prose > blockquote, .sz-prose > pre,
-.sz-prose > table, .sz-prose > hr,
+.sz-prose > .sz-table-scroll, .sz-prose > hr,
 .sz-prose > dl, .sz-prose > details,
 .sz-prose > figure, .sz-prose > img,
 .sz-prose > .embed-container,
@@ -1676,15 +1688,17 @@ button:focus-visible {
 .sz-content > h4, .sz-content > h5, .sz-content > h6,
 .sz-content > p, .sz-content > ul, .sz-content > ol,
 .sz-content > blockquote, .sz-content > pre,
-.sz-content > table, .sz-content > hr,
+.sz-content > .sz-table-scroll, .sz-content > hr,
 .sz-content > dl, .sz-content > details,
 .sz-content > figure, .sz-content > img,
 .sz-content > .embed-container {
   margin-bottom: var(--sz-line-px);
 }
-/* Tables have 3 x 1px borders that shift the grid — compensate */
-.sz-prose > table,
-.sz-content > table {
+/* Tables have 3 x 1px borders that shift the grid, so compensate. The table
+   is wrapped in .sz-table-scroll (see .eleventy.js's table renderer rules),
+   so the wrapper is the direct child that carries this spacing now. */
+.sz-prose > .sz-table-scroll,
+.sz-content > .sz-table-scroll {
   margin-bottom: calc(var(--sz-line-px) - 3px);
 }
 .sz-prose > *:last-child,

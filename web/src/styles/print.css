@@ -268,8 +268,10 @@ sz-markdown {
 .sz-link-icon { display: none !important; }
 
 /* Block rhythm — one blank line after each direct-child block, tightened
-   around headings so a heading reads as attached to what follows it. */
-:is(.sz-prose, .sz-content, sz-markdown) > :is(p, ul, ol, blockquote, pre, table, hr, dl, details, figure, img, .embed-container, sz-diagram) {
+   around headings so a heading reads as attached to what follows it.
+   The table is wrapped in .sz-table-scroll (see .eleventy.js's table
+   renderer rules), so that wrapper is the direct child carrying this now. */
+:is(.sz-prose, .sz-content, sz-markdown) > :is(p, ul, ol, blockquote, pre, .sz-table-scroll, hr, dl, details, figure, img, .embed-container, sz-diagram) {
   margin: 0 0 6pt;
 }
 :is(.sz-prose, .sz-content, sz-markdown) > :is(h1, h2, h3, h4, h5, h6) {
@@ -439,7 +441,13 @@ details::details-content {
 
 /* Tables: base.css uses separate borders with per-cell border-left tricks to
    hit the screen line grid, and the mobile block (live in print) turns the
-   table into an overflow-x scroller. Collapse to a plain hairline grid. */
+   table into an overflow-x scroller. Collapse to a plain hairline grid.
+   The table's wrapper (.sz-table-scroll) must not clip or scroll on paper:
+   there is no pointer to drag it, so it stays overflow: visible here. */
+:is(.sz-prose, .sz-content, sz-markdown) .sz-table-scroll {
+  overflow: visible;
+  max-width: 100%;
+}
 :is(.sz-prose, .sz-content, sz-markdown) table {
   display: table;
   width: 100%;

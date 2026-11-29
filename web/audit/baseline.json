@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-09-05T08:58:16.229Z",
-  "base": "http://127.0.0.1:33563",
+  "generatedAt": "2026-11-28T16:38:18.849Z",
+  "base": "http://127.0.0.1:35259",
   "themes": [
     "catppuccin-mocha",
     "gruvbox-dark",
@@ -13,13 +13,13 @@
   "routes": {
     "/": {
       "desktop": {
-        "performance": 99,
+        "performance": 98,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "mobile": {
-        "performance": 89,
+        "performance": 78,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
@@ -82,13 +82,13 @@
         "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
-        "seo": 100
+        "seo": 66
       },
       "mobile": {
-        "performance": 97,
+        "performance": 83,
         "accessibility": 100,
         "best-practices": 100,
-        "seo": 100
+        "seo": 66
       },
       "axe": {
         "violations": 0,
@@ -151,7 +151,7 @@
         "seo": 100
       },
       "mobile": {
-        "performance": 86,
+        "performance": 61,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
@@ -217,7 +217,7 @@
         "seo": 100
       },
       "mobile": {
-        "performance": 87,
+        "performance": 83,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
@@ -277,13 +277,79 @@
     },
     "/blog/terminal-over-ssh/": {
       "desktop": {
-        "performance": 95,
+        "performance": 98,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "mobile": {
-        "performance": 76,
+        "performance": 71,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "axe": {
+        "violations": 0,
+        "ids": [],
+        "byCombo": {
+          "catppuccin-mocha@desktop": {
+            "violations": 0,
+            "ids": []
+          },
+          "gruvbox-dark@desktop": {
+            "violations": 0,
+            "ids": []
+          },
+          "tokyonight@desktop": {
+            "violations": 0,
+            "ids": []
+          },
+          "catppuccin-mocha@mobile": {
+            "violations": 0,
+            "ids": []
+          },
+          "gruvbox-dark@mobile": {
+            "violations": 0,
+            "ids": []
+          },
+          "tokyonight@mobile": {
+            "violations": 0,
+            "ids": []
+          }
+        },
+        "contrast": {
+          "catppuccin-mocha@desktop": 0,
+          "gruvbox-dark@desktop": 0,
+          "tokyonight@desktop": 0,
+          "catppuccin-mocha@mobile": 0,
+          "gruvbox-dark@mobile": 0,
+          "tokyonight@mobile": 0
+        },
+        "structure": {
+          "violations": 0,
+          "ids": [],
+          "byViewport": {
+            "desktop": {
+              "violations": 0,
+              "ids": []
+            },
+            "mobile": {
+              "violations": 0,
+              "ids": []
+            }
+          }
+        }
+      }
+    },
+    "/blog/four-things-to-run-a-machine/": {
+      "desktop": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "mobile": {
+        "performance": 77,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
@@ -349,7 +415,7 @@
         "seo": 100
       },
       "mobile": {
-        "performance": 86,
+        "performance": 77,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
@@ -415,7 +481,7 @@
         "seo": 100
       },
       "mobile": {
-        "performance": 85,
+        "performance": 81,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
@@ -481,7 +547,7 @@
         "seo": 100
       },
       "mobile": {
-        "performance": 87,
+        "performance": 85,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100

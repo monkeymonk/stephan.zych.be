@@ -30,12 +30,16 @@ export const outDir = path.join(here, 'audit');
 
 // /404.html, /contact/ and /cv/ joined the original five in wave 4: /404.html
 // rendered no content at all until wave 3 and nothing was measuring it.
+// four-things-to-run-a-machine is the article with tables and a plain code
+// block wide enough to scroll at phone width, so scrollable-region-focusable
+// and table layout are measured on real content, not only on a short post.
 export const ROUTES = [
   '/',
   '/404.html',
   '/about/',
   '/blog/',
   '/blog/terminal-over-ssh/',
+  '/blog/four-things-to-run-a-machine/',
   '/contact/',
   '/cv/',
   '/projects/',

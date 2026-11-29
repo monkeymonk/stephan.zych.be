@@ -9,6 +9,8 @@ export class SzMarkdown extends LitElement {
   private _gutter: HTMLDivElement | null = null;
   private _content: HTMLDivElement | null = null;
   private _resizeObserver: ResizeObserver | null = null;
+  private _tableObserver: ResizeObserver | null = null;
+  private static tableCaptionCounter = 0;
 
   createRenderRoot() {
     return this;
@@ -27,6 +29,7 @@ export class SzMarkdown extends LitElement {
   disconnectedCallback() {
     super.disconnectedCallback();
     this._resizeObserver?.disconnect();
+    this._tableObserver?.disconnect();
   }
 
   private trimLeadingWhitespace() {
@@ -45,6 +48,7 @@ export class SzMarkdown extends LitElement {
     this.wrapIframes();
     this.numberCodeBlocks();
     this.addCopyButtons();
+    this.enhanceTables();
 
     if (this.lineNumbers) {
       this.addLineNumbers();
@@ -229,6 +233,68 @@ export class SzMarkdown extends LitElement {
         img.addEventListener('error', () => this.updateLineNumbers(), { once: true });
       }
     }
+  }
+
+  // A wide table scrolls inside its own .sz-table-scroll wrapper (see
+  // .eleventy.js's table_open/table_close rules and base.css), and a long
+  // code line scrolls its <pre>. Only an actually-overflowing region gets a
+  // tab stop and a region label, so content that fits stays out of the tab
+  // order. A highlighted block is skipped: its copy button is already a
+  // focusable descendant, which is what scrollable-region-focusable asks for.
+  private enhanceTables() {
+    const regions = this.querySelectorAll<HTMLElement>(
+      '.sz-table-scroll, pre:not([class*="language-"])',
+    );
+    for (const region of regions) {
+      this.syncScrollRegion(region);
+      if (region.dataset.scrollObserved) continue;
+      region.dataset.scrollObserved = 'true';
+      this._tableObserver ??= new ResizeObserver((entries) => {
+        for (const entry of entries) this.syncScrollRegion(entry.target as HTMLElement);
+      });
+      this._tableObserver.observe(region);
+    }
+  }
+
+  private syncScrollRegion(region: HTMLElement) {
+    const overflowing = region.scrollWidth > region.clientWidth + 1;
+    if (!overflowing) {
+      region.removeAttribute('tabindex');
+      region.removeAttribute('role');
+      region.removeAttribute('aria-label');
+      region.removeAttribute('aria-labelledby');
+      return;
+    }
+    region.setAttribute('tabindex', '0');
+    region.setAttribute('role', 'region');
+
+    const caption = region.querySelector('caption');
+    if (caption) {
+      if (!caption.id) caption.id = `sz-table-cap-${++SzMarkdown.tableCaptionCounter}`;
+      region.setAttribute('aria-labelledby', caption.id);
+      region.removeAttribute('aria-label');
+      return;
+    }
+    const kind = region.tagName === 'PRE' ? 'Code' : 'Table';
+    const heading = this.precedingHeadingText(region);
+    region.removeAttribute('aria-labelledby');
+    region.setAttribute('aria-label', heading ? `${kind}: ${heading}` : kind);
+  }
+
+  // Nearest preceding h2/h3 sibling's text, with the "##"/"###" indicator
+  // and the hover "§" permalink (both added by enhanceHeadings) stripped.
+  private precedingHeadingText(region: HTMLElement): string {
+    let node: Element | null = region.previousElementSibling;
+    while (node) {
+      if (node.tagName === 'H2' || node.tagName === 'H3') {
+        const clone = node.cloneNode(true) as HTMLElement;
+        clone.querySelector('.sz-heading-indicator')?.remove();
+        clone.querySelector('.sz-heading-anchor')?.remove();
+        return clone.textContent?.trim() ?? '';
+      }
+      node = node.previousElementSibling;
+    }
+    return '';
   }
 
   private updateLineNumbers() {

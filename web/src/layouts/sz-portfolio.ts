@@ -476,6 +476,10 @@ export class SzPortfolio extends LitElement {
     if (mobileQuery.matches) return;
     if (isInputFocused()) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    // Document-level capture-phase listener: on /styleguide/ a sz-markdown
+    // wide-table demo shares the page with this grid. Let arrow keys scroll
+    // a focused table wrapper natively instead of moving roving focus.
+    if ((e.target as Element | null)?.closest?.(".sz-table-scroll")) return;
 
     // The hjkl aliases are bare character keys and answer to the WCAG 2.1.4
     // switch; the arrow keys they mirror are not, and always work.

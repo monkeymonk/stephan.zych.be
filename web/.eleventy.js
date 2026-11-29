@@ -104,6 +104,20 @@ module.exports = function(eleventyConfig) {
       return fallback(tokens, idx, options, env, self);
     };
 
+    // Wrap every rendered table in a scroll container so a wide table
+    // scrolls horizontally without the table itself losing table display
+    // semantics (see base.css's .sz-table-scroll for the paired styling).
+    const fallbackTableOpen =
+      md.renderer.rules.table_open ||
+      ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
+    md.renderer.rules.table_open = (tokens, idx, options, env, self) =>
+      `<div class="sz-table-scroll">${fallbackTableOpen(tokens, idx, options, env, self)}`;
+    const fallbackTableClose =
+      md.renderer.rules.table_close ||
+      ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
+    md.renderer.rules.table_close = (tokens, idx, options, env, self) =>
+      `${fallbackTableClose(tokens, idx, options, env, self)}</div>`;
+
     // markdown-it builds an image's alt from its children as plain text but
     // drops `code_inline` tokens, so ![the `:` palette](…) shipped as
     // alt="the  palette". Keep the code's text; everything else is unchanged.

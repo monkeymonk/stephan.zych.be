@@ -12,6 +12,7 @@ The version of record is the latest `vX.Y.Z` git tag, kept in sync with
 ### Fixed
 - Article tags wrap onto a second line instead of overflowing the page on narrow screens.
 - Code block line numbers, and the line-number gutter in code view, now meet the 4.5:1 contrast minimum in every theme.
+- Wide tables scroll horizontally inside their own focusable region, with a visible focus outline and a label naming the table, instead of turning the whole table into the scroller. Plain code blocks too wide for the screen get the same keyboard access.
 
 ## [1.17.0] - 2026-11-28
 
