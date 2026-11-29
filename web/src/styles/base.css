@@ -216,7 +216,9 @@ a:hover { text-decoration: underline; }
   width: 48px;
   padding: 0 8px 0 12px;
   text-align: right;
-  color: var(--sz-overlay0, #6c7086);
+  /* Same reasoning as .code-gutter below: overlay0 is decoration-only and
+     lands under 4.5:1 here (tokyonight 3.19), so the numbers use --sz-muted. */
+  color: var(--sz-muted, #989caf);
   user-select: none;
   font-size: var(--sz-font-size);
   line-height: var(--sz-line-height);
@@ -423,7 +425,11 @@ html[data-view="reading"] .code-gutter {
   width: 2.3em;
   padding-right: 0.7em;
   text-align: right;
-  color: var(--sz-overlay0, #6c7086);
+  /* overlay0 is decoration-only per content/data/themes.json (gutters,
+     borders, glyphs) and fails 4.5:1 on mantle in every theme (mocha 3.59,
+     gruvbox 3.36, tokyonight 2.9). These digits are read, not decorative,
+     so they use --sz-muted (the readable-dim token) instead. */
+  color: var(--sz-muted, #989caf);
   user-select: none;
   box-shadow: inset -1px 0 0 0 var(--sz-surface1, #45475a);
 }

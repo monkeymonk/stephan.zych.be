@@ -11,6 +11,7 @@ The version of record is the latest `vX.Y.Z` git tag, kept in sync with
 
 ### Fixed
 - Article tags wrap onto a second line instead of overflowing the page on narrow screens.
+- Code block line numbers, and the line-number gutter in code view, now meet the 4.5:1 contrast minimum in every theme.
 
 ## [1.17.0] - 2026-11-28
 
