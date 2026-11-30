@@ -9,6 +9,14 @@ The version of record is the latest `vX.Y.Z` git tag, kept in sync with
 
 ## [Unreleased]
 
+## [1.17.2] - 2026-11-30
+
+### Added
+- New post: "How to Unslop a Vibe-Coded Project"
+  (`/blog/unslop-a-vibe-coded-project/`, French edition at
+  `/fr/blog/unslop-a-vibe-coded-project/`), Part 1 of the new series
+  "From Vibe Coding to Software Engineering".
+
 ## [1.17.1] - 2026-11-30
 
 ### Changed
@@ -970,7 +978,8 @@ The version of record is the latest `vX.Y.Z` git tag, kept in sync with
 - Dockerised deployment — distroless SSH server + Caddy — with a GitHub Actions
   build-and-deploy pipeline.
 
-[Unreleased]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.17.1...HEAD
+[Unreleased]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.17.2...HEAD
+[1.17.2]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.17.1...v1.17.2
 [1.17.1]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.17.0...v1.17.1
 [1.17.0]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.16.0...v1.17.0
 [1.16.0]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.15.2...v1.16.0
