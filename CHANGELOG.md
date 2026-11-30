@@ -9,6 +9,8 @@ The version of record is the latest `vX.Y.Z` git tag, kept in sync with
 
 ## [Unreleased]
 
+## [1.17.1] - 2026-11-30
+
 ### Changed
 - Editorial refresh of every published post: the French editions are rewritten to read as French rather than translation, and the English editions get light copy edits. Arguments, facts, code, titles, dates and URLs are unchanged.
 
@@ -968,7 +970,8 @@ The version of record is the latest `vX.Y.Z` git tag, kept in sync with
 - Dockerised deployment — distroless SSH server + Caddy — with a GitHub Actions
   build-and-deploy pipeline.
 
-[Unreleased]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.17.0...HEAD
+[Unreleased]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.17.1...HEAD
+[1.17.1]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.17.0...v1.17.1
 [1.17.0]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.16.0...v1.17.0
 [1.16.0]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.15.2...v1.16.0
 [1.15.2]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.15.1...v1.15.2
