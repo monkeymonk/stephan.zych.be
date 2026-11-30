@@ -14,7 +14,7 @@ Everybody's `dotfiles` repo starts the same way: a `.zshrc`, a `.vimrc`, maybe a
 
 The repo is called "dotfiles," but that name is a lie. It's not a pile of dotfiles. It's **a machine's entire operating contract** wearing one trenchcoat. And the reason it's painful is that the jobs inside it have *opposite* requirements. You've been trying to satisfy all of them with one mechanism.
 
-So I stopped. Here's the decomposition I landed on, why it's four and not one, and the part most "my dotfiles" posts skip entirely: how the secrets actually work.
+So I stopped. What follows is the decomposition I landed on, why it's four and not one, and the part most "my dotfiles" posts skip entirely: how the secrets actually work.
 
 ## The two axes nobody draws
 
@@ -171,7 +171,7 @@ secretfiles push
 
 ### Getting them into the shell, without mutating from the shell
 
-Here's where the architecture pays off. Decrypting secrets is a *mutation* (it writes a decrypted file, or touches the agent), so by the runtime law it **cannot** happen from a shell plugin. Instead a **systemd user unit** owns it: `secrets-cache.service` decrypts `secrets.env` once at login into a tmpfs-friendly location, and runtime's loader merely *sources* whatever is already there, non-silent on failure (present-but-unreadable and source-failed both warn loudly; absent is silent, because absent is normal).
+This is where the architecture pays off: decrypting secrets is a *mutation* (it writes a decrypted file, or touches the agent), so by the runtime law it **cannot** happen from a shell plugin. Instead a **systemd user unit** owns it: `secrets-cache.service` decrypts `secrets.env` once at login into a tmpfs-friendly location, and runtime's loader merely *sources* whatever is already there, non-silent on failure (present-but-unreadable and source-failed both warn loudly; absent is silent, because absent is normal).
 
 SSH keys work the same way: `ssh-keys-load.service` walks `~/.ssh/*.age`, decrypts each with the master key, and pipes it to `ssh-add` (once, at login, not on every shell):
 

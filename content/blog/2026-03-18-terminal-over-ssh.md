@@ -84,7 +84,7 @@ teaHandler := func(s ssh.Session) (tea.Model, []tea.ProgramOption) {
 
 ## The part I'm actually smug about: one source of truth
 
-Here's the rule I refused to break: **I am not writing my bio twice.**
+The rule I refused to break: **I am not writing my bio twice.**
 
 The web build (Eleventy + Lit web components) and the SSH build (Go + Bubble Tea) are completely different runtimes that share zero code. The thing they *do* share is a directory (`content/`) full of Markdown and JSON. The website reads it at build time. The TUI reads it at connection time:
 
@@ -116,7 +116,7 @@ The only catch: the box's *own* sshd has to move off 22 first, or the two fight 
 
 The same box serves the website too: a tiny Caddy container next to the TUI, both reading the same `content/` directory, fronted by one domain with automatic HTTPS. (The website could just as happily live on a CDN like GitHub Pages; I went one-box because the SSH server already needed a home and I like deploying the whole thing with a single `docker compose up`.)
 
-The tedious-but-load-bearing details the demos skip:
+The tedious-but-essential details a demo would leave out:
 
 - **Host keys are your identity. Treat them like it.** The server presents a host key on every connection; regenerate it casually and every visitor gets the `REMOTE HOST IDENTIFICATION HAS CHANGED` wall of fear. It's generated once and persisted in a volume, never rotated on a whim.
 - **A public SSH server is an abuse magnet.** Idle sessions get dropped, every session has an absolute time cap, and there's a ceiling on concurrent connections, so one bored script can't hold the door open forever or fork-bomb the box.

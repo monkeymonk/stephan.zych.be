@@ -31,7 +31,7 @@ My site is two runtimes over one `content/` directory: an Eleventy build served 
 
 Each image gets two tags: `latest`, and the commit SHA that produced it. The second one is the part that matters, because "what's actually running?" becomes a lookup rather than an interview.
 
-I'll be honest about the gap, since it's a good example of how these things really go. My compose file still pulls `:latest`, while the base images in both Dockerfiles are pinned by digest. Third-party code is nailed down harder than my own, and there's exactly one place left where the running version is a moving target. The SHA tag exists, the discipline to consume it doesn't yet.
+The gap is a good example of how these things really go: my compose file still pulls `:latest`, while the base images in both Dockerfiles are pinned by digest. Third-party code is nailed down harder than my own, and there's exactly one place left where the running version is a moving target. The SHA tag exists, the discipline to consume it doesn't yet.
 
 ## Then the pipeline started remembering other things
 
@@ -55,7 +55,7 @@ Only one of those is a build. The rest are rules I got tired of repeating in cod
 
 **Architecture checks.** The nastiest one. The keyboard and overlay layers got centralised because thirteen independent `keydown` listeners had grown up in parallel, each re-deriving "may I handle this key right now?" and each getting it subtly differently. That refactor was the easy half; the hard half is that the same thing grows back. So a check enforces the shape now: global listeners only in four named files, each named with the reason it's allowed. "Please remember our convention" and "the repository knows this is a convention" are not the same sentence, and only one of them survives a busy Thursday and a new contributor.
 
-**Rules I deliberately didn't encode.** One rule in the same contract says *wiring composes, it never accumulates domain data*. Real rule, genuinely important, and every mechanical approximation I tried flagged legitimate code. A check that cries wolf gets commented out within a month, taking the good checks next to it along for the ride. That one stays a review rule.
+**Rules I deliberately didn't encode.** One rule in the same contract says *wiring composes, it never accumulates domain data*. Real rule, and an important one, and every mechanical approximation I tried flagged legitimate code. A check that cries wolf gets commented out within a month, taking the good checks next to it along for the ride. That one stays a review rule.
 
 Not everything that fails should stop a release either. The vulnerability scan reports on every push without gating deploy, and the keybinding check only warns when the *wording* differs rather than the keys. A new advisory in a transitive dependency is worth knowing on Tuesday morning and isn't worth blocking a typo fix at midnight. Handing out vetoes freely is how a team learns to click "merge anyway".
 
@@ -99,7 +99,7 @@ CI gets the mechanical half, and the property I want from it is the one I've [ar
 
 ## The bad version, which I'm well qualified to build
 
-None of this made anything simpler. It moved the complexity out of people's habits and into a pipeline I now maintain, and that's usually the right trade, but it is a trade. Deciding where complexity sits is most of what architecture actually is. The question isn't "is this simpler?" but "who's carrying it now?"
+None of this made anything simpler. It moved the complexity out of people's habits and into a pipeline I now maintain, and that's usually the right trade, but it is a trade. Deciding where complexity sits is most of what architecture is. The question isn't "is this simpler?" but "who's carrying it now?"
 
 Get that wrong and you build the other thing. I like building tools, which is precisely the problem: it's very easy to spend four hours removing a two-minute irritation and file it under leverage. Naturally, the script then needed a configuration file. After that it needed a short README. It's now a small internal product with exactly one user, and that user is on holiday next week. Most agencies have three of these, and each one is somebody's pet.
 
@@ -107,7 +107,7 @@ The subtler failure is that automating a step can remove the only occasion anybo
 
 Which is why a green check deserves less credit than it gets. It tells you a process exited, which is [the same trap](/blog/terminal-agent-workbench/) I keep meeting on the review side of the fence. That's the entire claim it makes, and it'll keep making it long after the thinking has left the building.
 
-## Whose day does this actually make easier?
+## Whose day does this make easier?
 
 That's the question I ask before building any of it, and the answer has to be a person doing something on a specific afternoon. Not "engineering", not "the team".
 

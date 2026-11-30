@@ -81,9 +81,9 @@ Everything participates in the grid, or nothing does. There is no "mostly aligne
 
 ## One source, ready for a second renderer
 
-Here's the decision I'll cash in later: none of the layout code touches the *content*. Projects and posts are plain Markdown and JSON in a `content/` directory that this Eleventy build reads at compile time. The renderer and the facts are completely decoupled, which means *another* renderer could read the same folder and serve the same site somewhere else entirely. I don't have a second front-end yet. But I built this one so the day I want one, I write my bio zero additional times.
+This is the decision I said I'd cash in later: none of the layout code touches the *content*. Projects and posts are plain Markdown and JSON in a `content/` directory that this Eleventy build reads at compile time. The renderer and the facts are completely decoupled, which means *another* renderer could read the same folder and serve the same site somewhere else entirely. I don't have a second front-end yet. But I built this one so the day I want one, I write my bio zero additional times.
 
-## Worth it?
+## Nineteen kilobytes later
 
 The entire terminal — window manager, tabs, palette, theme engine, the grid that nearly ended me — bundles to roughly **19KB gzipped**. Less than the hero image on most portfolio templates, and considerably more fun to maintain than another card grid.
 

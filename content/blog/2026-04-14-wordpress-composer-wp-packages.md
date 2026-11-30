@@ -42,7 +42,7 @@ This is the foundation [Roots' **Bedrock**](https://roots.io/bedrock/) has been 
 
 ## The catch: WordPress.org doesn't speak Composer
 
-Here's the gap. The WordPress.org plugin and theme directory (tens of thousands of packages) is served over **SVN** and a bespoke API. It has never spoken Composer. So for any of the above to work, *something* has to sit in the middle, mirror the entire wp.org directory, and re-expose it as a proper Composer repository.
+The WordPress.org plugin and theme directory (tens of thousands of packages) is served over **SVN** and a bespoke API. It has never spoken Composer. So for any of the above to work, *something* has to sit in the middle, mirror the entire wp.org directory, and re-expose it as a proper Composer repository.
 
 For eleven years, that something was **[WPackagist](https://wpackagist.org/)**.
 
@@ -100,7 +100,7 @@ Then `composer require wp-plugin/woocommerce` and you're off. Migrating an exist
 
 ## The part nobody's solved
 
-The honest footnote: all of this exists because **WordPress.org still doesn't speak Composer natively**, eleven years into the workaround. Every word above is the ecosystem building a parallel distribution network around an `.org` that won't meet it where modern PHP lives. WPackagist papered over that for a decade; WP Packages papers over it faster and more honestly, but it's still paper over the same crack.
+All of this exists because **WordPress.org still doesn't speak Composer natively**, eleven years into the workaround. Every word above is the ecosystem building a parallel distribution network around an `.org` that won't meet it where modern PHP lives. WPackagist papered over that for a decade; WP Packages papers over it faster and more honestly, but it's still paper over the same crack.
 
 And the alternatives keep stalling. The [FAIR Package Manager](https://fair.pm/) effort (a federated, decentralized take on WordPress distribution) lost Joost de Valk and Karim Marucchi last month after hosting companies wouldn't fund it. So the realistic state of things this spring is: if you want professional, reproducible, automatable WordPress, you route it through Composer, and the best registry to route it through is now a four-day sprint from the Roots team rather than an asset on WP Engine's balance sheet.
 

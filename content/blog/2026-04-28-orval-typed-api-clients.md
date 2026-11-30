@@ -69,7 +69,7 @@ const { data, isLoading, error } = useListPets({ status: 'available' });
 //      ^? Pet[]   — fully typed, all the way down, generated, never hand-edited
 ```
 
-## The part I actually want to sell you: it doesn't care about your backend
+## The part I want to sell you: it doesn't care about your backend
 
 This is where it stops being "a nice React tool" and starts being an *architecture* decision. Orval consumes OpenAPI. It does not know, and does not care, what produced it. The spec is a neutral interchange format, so the exact same frontend codegen pipeline rides on top of completely different stacks. I've now done all three.
 
@@ -87,9 +87,9 @@ php artisan scramble:export   # → openapi.json, straight from your existing co
 
 **Next.js / Node.** [NestJS](https://docs.nestjs.com/openapi/introduction) builds the spec from decorators; [Fastify](https://github.com/fastify/fastify-swagger) and [Hono's zod-openapi](https://hono.dev/examples/zod-openapi) derive it from your Zod schemas so the runtime validation *is* the documentation. Even when the whole stack is TypeScript, codegen still earns its place: it guarantees the client matches the server's published contract rather than whatever you remembered the server doing.
 
-Three languages, three ORMs, three ecosystems: **one frontend pipeline.** That's the thing worth internalising. When I move between a Laravel client, a Wagtail headless build, and a Node service, the API layer of the React app is *identical in shape*: a generated folder, a `react-query` hook per endpoint, MSW mocks for tests. The backend is an implementation detail behind a spec. My frontend conventions stop being per-project folklore and become a repeatable boilerplate, which, if you've read my [whoami](/whoami/), is more or less my entire personality.
+Three languages, three ORMs, three ecosystems: **one frontend pipeline.** When I move between a Laravel client, a Wagtail headless build, and a Node service, the API layer of the React app is *identical in shape*: a generated folder, a `react-query` hook per endpoint, MSW mocks for tests. The backend is an implementation detail behind a spec. My frontend conventions stop being per-project folklore and become a repeatable boilerplate, which, if you've read my [whoami](/whoami/), is more or less my entire personality.
 
-## The honest tradeoffs
+## The price you pay
 
 It's not free, and I'd be selling you something if I pretended otherwise:
 

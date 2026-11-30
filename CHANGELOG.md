@@ -9,6 +9,9 @@ The version of record is the latest `vX.Y.Z` git tag, kept in sync with
 
 ## [Unreleased]
 
+### Changed
+- Editorial refresh of every published post: the French editions are rewritten to read as French rather than translation, and the English editions get light copy edits. Arguments, facts, code, titles, dates and URLs are unchanged.
+
 ### Fixed
 - Article tags wrap onto a second line instead of overflowing the page on narrow screens.
 - Code block line numbers, and the line-number gutter in code view, now meet the 4.5:1 contrast minimum in every theme.

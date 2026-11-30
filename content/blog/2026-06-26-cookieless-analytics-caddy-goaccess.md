@@ -8,7 +8,7 @@ poster: /assets/content/goaccess-dashboard.webp
 ogImage: /assets/content/goaccess-dashboard.jpg
 ---
 
-> **TL;DR:** You don't need a cookie banner to know which pages people read. Banners exist because trackers *store something on the device*; if you store nothing, there's nothing to consent to. So my analytics stores nothing in your browser: **Caddy** writes an access log with the visitor IP already masked (`ip_mask`, last octet zeroed), **GoAccess** turns that log into a dashboard served behind basic-auth at `/_stats`, and the one in-browser script I *did* end up adding (self-hosted **Umami**, a few days later) writes nothing to the device either. Two gotchas the demos skip: Caddy logs the IP in *two* fields, and GoAccess's report needs `'unsafe-eval'`, both fixable in the `Caddyfile`.
+> **TL;DR:** You don't need a cookie banner to know which pages people read. Banners exist because trackers *store something on the device*; if you store nothing, there's nothing to consent to. So my analytics stores nothing in your browser: **Caddy** writes an access log with the visitor IP already masked (`ip_mask`, last octet zeroed), **GoAccess** turns that log into a dashboard served behind basic-auth at `/_stats`, and the one in-browser script I *did* end up adding (self-hosted **Umami**, a few days later) writes nothing to the device either. Two gotchas most tutorials gloss over: Caddy logs the IP in *two* fields, and GoAccess's report needs `'unsafe-eval'`, both fixable in the `Caddyfile`.
 
 Every analytics tutorial opens the same way: drop this `<script>` in your `<head>`, then bolt on a consent banner so you're allowed to. The banner is the part nobody wants: the modal, the "Reject all" dark-pattern hunt, the legal copy you paste from a generator and never read.
 
@@ -24,7 +24,7 @@ There's one catch, and it's the GDPR half: an **IP address is personal data**. S
 
 ## Delete the JavaScript instead
 
-Here's the move: the thing that already sees every request — the web server — also already knows how to write down what it saw. My site runs behind **[Caddy](https://caddyserver.com/docs/caddyfile/directives/log)**, so the entire "tracker" is a `log` block.
+The move: the thing that already sees every request — the web server — also already knows how to write down what it saw. My site runs behind **[Caddy](https://caddyserver.com/docs/caddyfile/directives/log)**, so the entire "tracker" is a `log` block.
 
 ```caddyfile
 log {
@@ -57,7 +57,7 @@ I run it on a loop in a tiny sidecar container and let Caddy serve the resulting
 
 ## Mask the IP twice, or you've masked nothing
 
-Here's the first thing the tidy version above won't tell you. I masked `remote_ip`, congratulated myself, and then checked the actual log line:
+The tidy version above skips this part. I masked `remote_ip`, congratulated myself, and then checked the actual log line:
 
 ```json
 "remote_ip": "172.29.0.0",
@@ -80,9 +80,9 @@ Server logs aren't a free lunch. They genuinely can't see anything that happens 
 | Crawler vs human-ish traffic | Reliable new-vs-returning visitors |
 | **Approximate** unique visitors | Per-user funnels & events |
 
-"Approximate" is load-bearing. With the last octet masked and no cookie to glue requests together, a "unique visitor" is a heuristic over a masked IP and a user-agent, not a person you can follow across days. That's not a defect to apologize for. It's the deal. The fuzziness is *why* there's no banner. If you need to know that user #4837 came back on Tuesday and rage-quit the checkout, this isn't your tool, and you're going to be clicking "Reject all" on your own site.
+"Approximate" is doing the heavy lifting. With the last octet masked and no cookie to glue requests together, a "unique visitor" is a heuristic over a masked IP and a user-agent, not a person you can follow across days. That's not a defect to apologize for. It's the deal. The fuzziness is *why* there's no banner. If you need to know that user #4837 came back on Tuesday and rage-quit the checkout, this isn't your tool, and you're going to be clicking "Reject all" on your own site.
 
-## The strict-CSP gotcha the demos skip
+## GoAccess needs `eval`. My CSP says no.
 
 Second thing nobody mentions: GoAccess's report renders client-side, and its bundled JavaScript uses `eval`. My site ships a deliberately strict Content-Security-Policy (`script-src 'self'`, no `'unsafe-eval'`, no exceptions). So the report loaded, spun its little loading spinner, and dead-ended on `NO AUTHENTICATION PROVIDED.` with a console error:
 
@@ -142,7 +142,7 @@ What you buy with that beacon is everything a server log structurally *can't* se
 
 I point *this* site at it too, so all three land in one dashboard. GoAccess stays. It reads server-side truth (crawlers, every request, zero JS) that a beacon can't, and it costs nothing to keep. So I run both: logs for the ground truth, Umami for the human-readable view across sites that don't share a server. Two methods, one rule: nothing stored on the device, so nothing to consent to.
 
-## Worth it?
+## What this costs, and why I kept it
 
 For a personal site? Completely. I get a dashboard that answers the only questions I actually had (*which posts get read, where do readers come from*) with no banner insulting my visitors, no third party in the request path, and no analytics tax on page load. The cost is a `log` block, a sidecar container, and accepting that my visitor counts are honest-but-fuzzy.
 

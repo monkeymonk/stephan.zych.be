@@ -1,44 +1,44 @@
 ---
 layout: post.njk
 title: "Ce site est aussi un serveur SSH"
-description: "Mon site était déjà un faux terminal dans le navigateur. Alors j'ai construit le vrai aussi : tout le site, servi en SSH avec Go, Wish et Bubble Tea."
+description: "Mon site était déjà un faux terminal dans le navigateur. Alors j'ai construit le vrai, aussi : tout le site, servi en SSH avec Go, Wish et Bubble Tea."
 date: 2026-03-18
 tags: [experiment, go, terminal, ssh]
 poster: /assets/content/ssh-tunnel.webp
 ogImage: /assets/content/ssh-tunnel.jpg
 ---
 
-> **En bref :** Mon site était déjà un terminal dans un navigateur, alors j'ai construit le vrai aussi : `ssh stephan.zych.be` sert les mêmes pages À propos, Projets et Blog, en SSH. Pas de navigateur, pas de JavaScript. C'est une petite pile Go sur l'outillage de [Charm](https://charm.sh/) : Wish (serveur SSH), Bubble Tea (TUI), et Glamour (Markdown), qui lisent tous le même `content/` que le site web.
+> **En bref :** Mon site était déjà un terminal dans un navigateur. Alors j'ai construit le vrai : `ssh stephan.zych.be` donne accès aux mêmes pages À propos, Projets et Blog, en SSH. Pas de navigateur, pas de JavaScript. Une petite pile Go construite avec les outils de [Charm](https://charm.sh/) : Wish (serveur SSH), Bubble Tea (TUI) et Glamour (Markdown), qui lisent tous le même `content/` que le site web.
 
-Le site que vous lisez est un terminal qui se déguise en navigateur. Catppuccin, JetBrains Mono, une palette de commande `:`, tout l'attirail. Ce n'était qu'une question de temps avant que quelqu'un pose la question évidente : *si ça ressemble à un terminal, pourquoi je ne peux pas juste m'y connecter en SSH ?*
+Le site que vous lisez est un terminal déguisé en navigateur : Catppuccin, JetBrains Mono, une palette de commande au `:`, tout l'attirail. Quelqu'un allait forcément poser la question : *si ça ressemble à un terminal, pourquoi je ne peux pas juste m'y connecter en SSH ?*
 
-Alors maintenant vous pouvez :
+Alors maintenant, on peut :
 
 ```bash
 ssh stephan.zych.be
 ```
 
-Pas de navigateur. Pas de JavaScript. Pas de polices web qui se font passer pour un TTY. Juste un programme Go envoyé dans une connexion SSH, qui rend exactement le même À propos, Projets et Blog que vous regardez en ce moment. Sauf que cette fois le terminal est réel.
+Pas de navigateur, pas de JavaScript, pas de police web qui joue au TTY. Juste un programme Go au bout d'une connexion SSH, qui affiche exactement les mêmes pages À propos, Projets et Blog que celles sous vos yeux. Sauf que cette fois, le terminal est vrai.
 
-![Le flux du blog servi en SSH : les mêmes articles, listés dans un vrai terminal, sans navigateur impliqué.](/assets/content/screenshots/tui-blog.webp)
+![Le flux du blog servi en SSH : les mêmes articles, listés dans un vrai terminal, sans passer par un navigateur.](/assets/content/screenshots/tui-blog.webp)
 
 ## Voler l'idée, honnêtement
 
-J'aimerais revendiquer l'originalité. Je ne peux pas.
+J'aimerais pouvoir revendiquer l'originalité. Impossible.
 
-[ThePrimeagen](https://www.youtube.com/c/theprimeagen) martèle depuis des années que « le terminal est la meilleure interface que vous ne shipperez jamais », et à un moment ça arrête d'être un mème et ça devient un cahier des charges. Puis [terminal.shop](https://www.terminal.shop/) est arrivé et a vendu du vrai café via `ssh terminal.shop` : une vraie boutique, un vrai paiement, zéro pixel. C'est le genre d'engagement déraisonnable envers une blague que je respecte, parce que la blague se révèle porteuse : SSH est un protocole applicatif éprouvé, chiffré, universellement installé, et on l'utilise surtout pour taper `git pull`.
+[ThePrimeagen](https://www.youtube.com/c/theprimeagen) répète depuis des années que le terminal est « la meilleure interface que vous livrerez jamais », et à partir d'un certain point, la blague arrête d'en être une et devient un cahier des charges. Puis [terminal.shop](https://www.terminal.shop/) a débarqué et vendu du vrai café via `ssh terminal.shop` : vraie boutique, vrai paiement, zéro pixel. Pousser une blague aussi loin, c'est déraisonnable, et ça force le respect, parce que derrière, il y a un vrai argument : SSH est un protocole applicatif éprouvé, chiffré, installé partout, et on s'en sert surtout pour taper `git pull`.
 
-Un site personnel est une cible à moins fort enjeu qu'un flux de paiement, ce qui en fait l'excuse parfaite pour découvrir comment fonctionne le tour de passe-passe.
+Un site personnel joue dans une catégorie bien moins risquée qu'un flux de paiement. Raison de plus pour s'en servir comme prétexte et voir comment le tour fonctionne vraiment.
 
-## La pile est suspicieusement courte
+## Trois outils, pas un de plus
 
-Le tout, c'est l'outillage de [Charm](https://charm.sh/) qui fait le gros du travail :
+Tout repose sur les outils de [Charm](https://charm.sh/) :
 
-- **[Wish](https://github.com/charmbracelet/wish)** : un serveur SSH que vous composez à partir de middlewares, de la même façon que vous construiriez une chaîne de handlers HTTP.
-- **[Bubble Tea](https://github.com/charmbracelet/bubbletea)** : le framework TUI à architecture Elm (`Model`, `Update`, `View`) qui rend l'interface réelle.
-- **[Glamour](https://github.com/charmbracelet/glamour)** : Markdown → sortie terminal stylée, donc mes articles de blog se rendent dans le TUI sans un second pipeline de contenu.
+- **[Wish](https://github.com/charmbracelet/wish)** : un serveur SSH qu'on compose à coups de middlewares, comme une chaîne de handlers HTTP.
+- **[Bubble Tea](https://github.com/charmbracelet/bubbletea)** : le framework TUI à architecture Elm (`Model`, `Update`, `View`) qui dessine l'interface.
+- **[Glamour](https://github.com/charmbracelet/glamour)** : du Markdown transformé en sortie terminal stylée, donc mes articles de blog s'affichent dans le TUI sans un second pipeline de contenu.
 
-Empilé, la connexion traverse l'outillage de Charm tout droit :
+Mis bout à bout, voilà comment la connexion traverse les outils de Charm :
 
 ```mermaid
 flowchart LR
@@ -48,7 +48,7 @@ flowchart LR
   glamour --> out["Rendered terminal UI"]
 ```
 
-Le discours de vente de Wish, c'est qu'une session SSH est *juste une autre façon de donner un terminal à un utilisateur*. Bubble Tea rend déjà vers un terminal. Donc vous boulonnez l'un à l'autre, et le même `Model` qui tourne localement tourne soudain pour n'importe qui sur internet muni d'un client `ssh`. Autrement dit tout le monde.
+L'idée derrière Wish, c'est qu'une session SSH n'est jamais qu'*une autre façon de donner un terminal à quelqu'un*. Et Bubble Tea sait déjà dessiner dans un terminal. Il suffit de visser les deux ensemble pour que le `Model` qui tournait en local se mette à tourner pour n'importe qui disposant d'un client `ssh`. Autant dire tout le monde.
 
 ```go
 s, err := wish.NewServer(
@@ -62,11 +62,11 @@ s, err := wish.NewServer(
 )
 ```
 
-Voilà le serveur. La ligne intéressante, c'est `bm.Middleware(teaHandler)` : chaque session SSH entrante reçoit son propre programme Bubble Tea, dimensionné à *leur* fenêtre, tournant *leur* boucle d'événements. Cent personnes peuvent se connecter et chacune a un TUI isolé. La pile de middlewares se lit de bas en haut comme n'importe quel bon oignon, et `activeterm` ferme tranquillement la porte aux bots et aux coups de sonde scriptés qui n'apportent pas un terminal interactif.
+C'est tout le serveur. La ligne qui compte vraiment, c'est `bm.Middleware(teaHandler)` : chaque session SSH entrante reçoit son propre programme Bubble Tea, à la taille de *sa* fenêtre, avec *sa* boucle d'événements. Cent personnes peuvent se connecter en même temps, chacune avec son TUI isolé. La pile de middlewares se lit de bas en haut, comme n'importe quel bon oignon, et `activeterm` referme discrètement la porte aux bots et aux sondes automatisées qui n'apportent pas de vrai terminal interactif.
 
-## Un terminal, dimensionné à votre fenêtre
+## Un terminal, taillé pour votre fenêtre
 
-Le handler qui tourne par connexion, c'est là où la réalité spécifique à SSH fait surface. Vous devez demander au client la taille de son terminal, parce qu'il n'y a pas de viewport à mesurer :
+C'est dans le handler lancé à chaque connexion que la réalité propre à SSH remonte à la surface. Il faut demander au client la taille de son terminal, puisqu'il n'y a pas de viewport à mesurer :
 
 ```go
 teaHandler := func(s ssh.Session) (tea.Model, []tea.ProgramOption) {
@@ -80,13 +80,13 @@ teaHandler := func(s ssh.Session) (tea.Model, []tea.ProgramOption) {
 }
 ```
 
-`80×24` est le repli, évidemment. C'est la taille d'un VT100, et on n'échappe apparemment jamais à 1978. `tea.WithAltScreen()` bascule vers le buffer d'écran alternatif, le même que `vim` et `htop` utilisent, donc quand vous vous déconnectez votre scrollback est exactement là où vous l'avez laissé au lieu d'être enseveli sous mon logo ASCII.
+`80×24` en repli, forcément. C'est la taille d'un VT100 : on ne s'échappe apparemment jamais de 1978. `tea.WithAltScreen()` passe au buffer d'écran alternatif - celui que `vim` et `htop` utilisent déjà - pour qu'à la déconnexion, votre scrollback retrouve exactement sa place au lieu de finir enseveli sous mon logo ASCII.
 
-## La partie dont je suis vraiment fier : une seule source de vérité
+## Le détail dont je suis franchement fier : une seule source de vérité
 
-Voici la règle que j'ai refusé de briser : **je n'écris pas ma bio deux fois.**
+Il y a une règle que je me refuse à casser : **je n'écris pas ma bio deux fois.**
 
-Le build web (Eleventy + composants web Lit) et le build SSH (Go + Bubble Tea) sont des runtimes complètement différents qui ne partagent aucun code. Ce qu'ils *partagent*, c'est un répertoire (`content/`) plein de Markdown et de JSON. Le site web le lit au moment du build. Le TUI le lit au moment de la connexion :
+Le build web (Eleventy + composants web Lit) et le build SSH (Go + Bubble Tea) sont deux runtimes complètement séparés, qui ne partagent aucun code. Ce qu'ils ont en commun, c'est un répertoire (`content/`) rempli de Markdown et de JSON. Le site web le lit au moment du build ; le TUI, au moment de la connexion :
 
 ```go
 // Reload content per session so deploys without a restart still serve
@@ -97,30 +97,30 @@ if err != nil {
 }
 ```
 
-Ce rechargement par session achète beaucoup pour peu : je peux modifier un projet, redéployer le contenu, et la *prochaine* connexion SSH voit le changement sans relancer le serveur ni déconnecter personne en cours de session. Le web et le terminal restent synchronisés parce qu'aucun des deux ne possède le contenu. Le répertoire `content/` le possède. Deux moteurs de rendu, un seul ensemble de faits. Éditez une fois, livrez aux deux.
+Ce rechargement par session coûte presque rien et rapporte beaucoup : je modifie un projet, je redéploie le contenu, et la *prochaine* connexion SSH voit la mise à jour sans qu'on relance le serveur ni qu'on déconnecte qui que ce soit en cours de session. Le web et le terminal restent alignés parce qu'aucun des deux ne possède le contenu : c'est le répertoire `content/` qui le possède. Deux moteurs de rendu, un seul ensemble de faits. On édite une fois, on livre aux deux.
 
 ![Un article de blog ouvert en SSH : Glamour rend le même Markdown en sortie terminal stylée, sans second pipeline de contenu.](/assets/content/screenshots/tui-reader.webp)
 
-## Où ça vit vraiment
+## Où tout ça tourne, concrètement
 
-Une démo sur votre laptop, c'est une chose ; un port SSH public, c'en est une autre. Ça tourne dans un conteneur **distroless** : une image de base sans shell, sans gestionnaire de paquets, sans busybox, *rien* que le binaire Go compilé. Si quelqu'un trouvait un jour une faille dans le TUI, il n'y a pas de `/bin/sh` qui attend de l'autre côté pour pivoter. Le binaire tourne sous un utilisateur non root, sur un système de fichiers racine en lecture seule, avec toutes les capacités Linux retirées.
+Faire tourner une démo sur son laptop et ouvrir un port SSH public, ce n'est pas le même jeu. Ici, tout tourne dans un conteneur **distroless** : une image de base sans shell, sans gestionnaire de paquets, sans busybox, *rien* d'autre que le binaire Go compilé. Si quelqu'un trouve un jour une faille dans le TUI, il n'y a pas de `/bin/sh` qui attend derrière pour pivoter. Le binaire tourne sous un utilisateur non root, sur un système de fichiers racine en lecture seule, et toutes les capacités Linux ont été retirées.
 
-Le port est l'astuce qui vaut le détour. Vous ne pouvez pas mettre un reverse proxy normal devant SSH : Caddy, Traefik et leurs amis routent via le SNI TLS, et **SSH n'a pas de SNI**. Il n'y a pas de nom d'hôte dans la poignée de main sur lequel basculer. Donc pas de proxy L7 ici. Le conteneur écoute sur un port `2222` non privilégié (lier `:22` signifierait tourner en root, non merci), et Docker publie ça sur le port 22 de l'hôte directement :
+Le port, lui, mérite qu'on s'y arrête. Impossible de mettre un reverse proxy classique devant SSH : Caddy, Traefik et leurs pareils routent sur le SNI TLS, et **SSH n'a pas de SNI**. Pas de nom d'hôte dans la poignée de main pour trancher. Donc pas de proxy L7 ici. Le conteneur écoute sur un port non privilégié, `2222` (lier `:22` demanderait de tourner en root, non merci), et Docker publie ça directement sur le port 22 de l'hôte :
 
 ```yaml
 ports:
   - "22:2222"
 ```
 
-Le seul piège : le sshd *propre* de la machine doit d'abord déménager du port 22, sinon les deux se battent pour le port. Le SSH d'administration vit maintenant sur un autre numéro, derrière un firewall ; le port 22 appartient au site.
+Seul piège : le sshd de la machine elle-même doit d'abord déménager du port 22, sinon les deux se disputent la place. Le SSH d'administration vit maintenant sur un autre numéro, derrière un firewall ; le port 22 appartient au site.
 
-La même machine sert aussi le site web : un petit conteneur Caddy à côté du TUI, les deux lisant le même répertoire `content/`, devant un seul domaine avec du HTTPS automatique. (Le site web pourrait tout aussi bien vivre sur un CDN comme GitHub Pages ; j'ai choisi une seule machine parce que le serveur SSH avait déjà besoin d'un domicile et que j'aime déployer le tout avec un seul `docker compose up`.)
+La même machine sert aussi le site web : un petit conteneur Caddy tourne à côté du TUI, les deux lisant le même répertoire `content/`, derrière un seul nom de domaine avec du HTTPS automatique. (Le site aurait tout aussi bien pu vivre sur un CDN du genre GitHub Pages ; j'ai choisi une seule machine parce que le serveur SSH avait déjà besoin d'un toit, et parce que j'aime pouvoir tout déployer d'un seul `docker compose up`.)
 
-Les détails fastidieux-mais-essentiels que les démos sautent :
+Les détails fastidieux mais essentiels, ceux qu'une démo laisserait de côté :
 
-- **Les clés d'hôte sont votre identité. Traitez-les comme telle.** Le serveur présente une clé d'hôte à chaque connexion ; la régénérer à la légère et chaque visiteur reçoit le mur de la peur `REMOTE HOST IDENTIFICATION HAS CHANGED`. Elle est générée une fois et persistée dans un volume, jamais tournée sur un coup de tête.
-- **Un serveur SSH public est un aimant à abus.** Les sessions inactives sont coupées, chaque session a un plafond de temps absolu, et il y a un plafond sur les connexions concurrentes, donc un script qui s'ennuie ne peut pas tenir la porte ouverte indéfiniment ni fork-bomber la machine.
-- **Une session ne peut faire exactement qu'une chose : regarder mon CV.** Pas de shell, pas d'authentification, pas d'accès aux fichiers. `activeterm` rejette tout ce qui n'est pas un vrai terminal interactif, et un programme Bubble Tea est la surface d'attaque *entière*. C'est quand même un port ouvert sur internet, et vous le construisez comme tel.
+- **Les clés d'hôte, c'est votre identité. Traitez-les comme telles.** Le serveur présente une clé d'hôte à chaque connexion ; si on la régénère à la légère, chaque visiteur se retrouve nez à nez avec l'effrayant `REMOTE HOST IDENTIFICATION HAS CHANGED`. Elle est générée une fois, stockée dans un volume, et jamais changée sur un coup de tête.
+- **Un serveur SSH public attire les abus comme un aimant.** Les sessions inactives sont coupées, chaque session a un plafond de temps absolu, et il existe un plafond sur les connexions simultanées, pour qu'un script qui s'ennuie ne puisse ni bloquer la porte indéfiniment ni fork-bomber la machine.
+- **Une session peut faire exactement une chose : regarder mon CV.** Pas de shell, pas d'authentification, pas d'accès aux fichiers. `activeterm` rejette tout ce qui n'est pas un vrai terminal interactif, et un programme Bubble Tea constitue *toute* la surface exposée. Ça reste un port ouvert sur internet, et ça se construit comme tel.
 
 ## Allez-y, alors
 
@@ -130,7 +130,7 @@ C'est en ligne. Même contenu, moitié des dépendances, zéro navigateur :
 ssh stephan.zych.be
 ```
 
-Ou, si vous êtes déjà ici à cliquer comme en 2010, appuyez sur <kbd>:</kbd> et lancez `ssh`. Ça copiera la commande pour vous. Puis allez ouvrir un vrai terminal et voyez l'autre moitié de la blague.
+Et si vous êtes déjà ici à cliquer comme en 2010, appuyez sur <kbd>:</kbd> et lancez `ssh`. La commande sera copiée pour vous. Ensuite, ouvrez un vrai terminal, et allez voir l'autre moitié de la blague.
 
 ---
 

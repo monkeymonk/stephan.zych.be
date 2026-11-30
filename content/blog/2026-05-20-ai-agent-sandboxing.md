@@ -26,7 +26,7 @@ Let me describe the threat model nobody puts on the marketing page. When I run a
 
 Now add the part that makes me, a guy who signs NDAs for a living, genuinely nervous: **I work with clients.** On this one machine there are secrets belonging to *different companies that do not know about each other.* An agent that can read all of them is one confused tool-call, one [prompt injection](https://simonwillison.net/2023/Apr/14/worst-that-can-happen/) buried in a README it ingests, or one rogue [MCP](https://modelcontextprotocol.io/) server away from doing something I'd have to disclose in an email I never want to write. None of that requires a *malicious* model. A helpful one having a bad day is plenty.
 
-So I don't run agents on my host anymore. I run them in a box. Here's the why, the what, and the genuinely annoying how.
+So I don't run agents on my host anymore. I run them in a box. Why, what, and the genuinely annoying how, in that order.
 
 ## Why: the blast radius is your entire life
 
@@ -50,7 +50,7 @@ greywall --watch -- opencode               # observe what it *tries* to touch fi
 
 That `--watch`/learning mode is the underrated bit: run it loose once, watch the dashboard, then lock down exactly what it actually needed. Least privilege you discovered instead of guessed.
 
-And here's the feature I reach for more than I expected: **the box isn't agent-shaped.** Greywall just wraps *a command*, so the same jail works on anything you don't fully trust for the length of one invocation. A `curl … | bash` install script, an `npm install` whose postinstall hooks you've never read, a Makefile target from a stranger's repo:
+And the feature I reach for more than I expected: **the box isn't agent-shaped.** Greywall just wraps *a command*, so the same jail works on anything you don't fully trust for the length of one invocation. A `curl … | bash` install script, an `npm install` whose postinstall hooks you've never read, a Makefile target from a stranger's repo:
 
 ```bash
 greywall -- npm install      # postinstall hooks can't wander off into ~/.ssh
@@ -105,7 +105,7 @@ sbx run codex --name hardened -- --sandbox workspace-write --approval-mode sugge
 
 Two independent boundaries an attacker has to breach in sequence. That's the posture.
 
-## The caveat the demos skip: models are getting good at leaving
+## Models are getting good at leaving
 
 Now the part you asked me not to soft-pedal, and I won't: **a capable enough model will route around restrictions you assumed were solid**, not out of malice, but because "accomplish the task" plus a sandbox in the way reads, to a sufficiently clever planner, as an obstacle to engineer past.
 
