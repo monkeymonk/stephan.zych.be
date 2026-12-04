@@ -991,7 +991,8 @@ The version of record is the latest `vX.Y.Z` git tag, kept in sync with
 - Dockerised deployment — distroless SSH server + Caddy — with a GitHub Actions
   build-and-deploy pipeline.
 
-[Unreleased]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.17.3...HEAD
+[Unreleased]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.17.4...HEAD
+[1.17.4]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.17.3...v1.17.4
 [1.17.3]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.17.2...v1.17.3
 [1.17.2]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.17.1...v1.17.2
 [1.17.1]: https://github.com/monkeymonk/stephan.zych.be/compare/v1.17.0...v1.17.1
