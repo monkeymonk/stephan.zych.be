@@ -9,6 +9,14 @@ The version of record is the latest `vX.Y.Z` git tag, kept in sync with
 
 ## [Unreleased]
 
+## [1.17.4] - 2026-12-04
+
+### Added
+- New post: "Diagnosing an AI-Built Codebase"
+  (`/blog/unslop-diagnose-codebase/`, French edition at
+  `/fr/blog/unslop-diagnose-codebase/`), Part 2 of the series
+  "From Vibe Coding to Software Engineering".
+
 ## [1.17.3] - 2026-12-02
 
 ### Changed
